@@ -1,0 +1,38 @@
+# Restaurant Management System - Application Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: rms-backend
+  profiles:
+    active: dev
+  
+  # MongoDB Configuration (we'll use embedded MongoDB for now)
+  data:
+    mongodb:
+      database: rms_dev
+      host: localhost
+      port: 27017
+      
+# Logging Configuration
+logging:
+  level:
+    com.tateskitchen.rms: DEBUG
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+---
+# Development Profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+      
+# Application properties
+app:
+  name: "Tate's Family Kitchen"
+  version: "1.0.0"
